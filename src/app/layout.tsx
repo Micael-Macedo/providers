@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Sidebar from "./shared/sidebar/sidebar";
 import { SidebarProvider } from "./shared/sidebar/context";
+import { InputProvider } from "./shared/input/context";
 
 
 export const metadata: Metadata = {
@@ -18,13 +19,14 @@ export default function RootLayout({
     <html lang="pt-br">
       <body
       >
-        <SidebarProvider>
-          <div className="flex">
-            <Sidebar />
-          </div>
-          {children}
-        </SidebarProvider>
-
+        <InputProvider>
+          <SidebarProvider>
+            <div className="flex">
+              <Sidebar />
+            </div>
+            {children}
+          </SidebarProvider>
+        </InputProvider>
       </body>
     </html>
   );
